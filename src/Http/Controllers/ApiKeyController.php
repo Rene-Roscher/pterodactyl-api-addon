@@ -47,7 +47,7 @@ class ApiKeyController extends ApplicationApiController
         });
 
         Activity::event('user:api-key.create')
-            ->subject($token->accessToken)
+            ->subject($user, $token->accessToken)
             ->property('identifier', $token->accessToken->identifier)
             ->log();
 
@@ -73,6 +73,7 @@ class ApiKeyController extends ApplicationApiController
         $key->delete();
 
         Activity::event('user:api-key.delete')
+            ->subject($user)
             ->property('identifier', $key->identifier)
             ->log();
 
