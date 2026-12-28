@@ -35,11 +35,11 @@ class FileController extends ClientApiController
      */
     public function __invoke(WriteFileContentRequest $request, Server $server): JsonResponse
     {
-        $file = $request->get('file');
+        $file = $request->validated('file');
 
         $this->fileRepository
             ->setServer($server)
-            ->putContent($file, $request->get('content') ?: '');
+            ->putContent($file, $request->validated('content') ?? '');
 
         Activity::event('server:file.write')
             ->subject($server)

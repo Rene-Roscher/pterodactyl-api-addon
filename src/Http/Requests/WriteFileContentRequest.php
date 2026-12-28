@@ -19,15 +19,14 @@ class WriteFileContentRequest extends ClientApiRequest implements ClientPermissi
     }
 
     /**
-     * There is no rule here for the file contents since we just use the body content
-     * on the request to set the file contents. If nothing is passed that is fine since
-     * it just means we want to set the file to be empty.
+     * If no content is passed that is fine since it just means we want to set the
+     * file to be empty.
      */
     public function rules(): array
     {
         return [
             'file' => 'required|string',
-            'content' => 'nullable',
+            'content' => 'nullable|string',
         ];
     }
 }
